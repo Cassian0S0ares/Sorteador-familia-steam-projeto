@@ -1,0 +1,482 @@
+/* =============================
+   RESET & VARIÁVEIS
+   ============================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:          #1b2838;
+  --bg-deep:     #101c28;
+  --surface:     #16202d;
+  --card:        #1e2d3d;
+  --border:      #2a475e;
+  --border-soft: rgba(66, 192, 244, 0.15);
+  --accent:      #66c0f4;
+  --accent-dark: #2a6899;
+  --accent-dim:  #4c9dbf;
+  --green:       #5ba32b;
+  --text:        #c6d4df;
+  --text-muted:  #8f9faa;
+  --text-bright: #b8d1e3;
+  --text-code:   #a9c5d9;
+  --error:       #e07070;
+  --pill-ok-bg:  rgba(102, 192, 244, 0.1);
+  --pill-ok-bd:  rgba(102, 192, 244, 0.25);
+  --pill-err-bg: rgba(200, 80, 80, 0.1);
+  --pill-err-bd: rgba(200, 80, 80, 0.3);
+}
+
+/* =============================
+   BASE
+   ============================= */
+html, body {
+  min-height: 100vh;
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* fundo com grade sutil */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    repeating-linear-gradient(90deg,  rgba(66,192,244,0.03) 0, rgba(66,192,244,0.03) 1px, transparent 1px, transparent 72px),
+    repeating-linear-gradient(180deg, rgba(66,192,244,0.03) 0, rgba(66,192,244,0.03) 1px, transparent 1px, transparent 72px);
+  pointer-events: none;
+}
+
+/* =============================
+   LAYOUT
+   ============================= */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* =============================
+   CABEÇALHO
+   ============================= */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 0.25rem;
+}
+
+.steam-logo {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(102,192,244,0.3));
+}
+
+.header-text h1 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.header-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  margin-top: 3px;
+}
+
+/* =============================
+   CARD
+   ============================= */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem 1.25rem 1rem;
+}
+
+.card-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+/* =============================
+   GRID DE INPUTS
+   ============================= */
+.inputs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.input-wrapper label {
+  display: block;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.input-wrapper.required label::after {
+  content: ' *';
+  color: var(--accent);
+}
+
+.steam-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+  font-family: 'Noto Sans', sans-serif;
+  padding: 8px 10px;
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.steam-input:focus {
+  border-color: var(--accent-dim);
+  box-shadow: 0 0 0 2px rgba(102,192,244,0.1);
+}
+
+.steam-input::placeholder {
+  color: #3d5568;
+}
+
+.steam-input.error {
+  border-color: var(--error);
+  box-shadow: 0 0 0 2px rgba(224,112,112,0.12);
+}
+
+/* =============================
+   TEXTO DE AJUDA
+   ============================= */
+.help-text {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.help-text code {
+  color: var(--text-code);
+  background: rgba(102,192,244,0.07);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.help-text strong {
+  color: var(--text-bright);
+}
+
+/* =============================
+   PILLS (contas carregadas)
+   ============================= */
+.pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 0;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  background: var(--pill-ok-bg);
+  border: 1px solid var(--pill-ok-bd);
+  color: var(--accent);
+  animation: fadeIn 0.3s ease;
+}
+
+.pill.pill-error {
+  background: var(--pill-err-bg);
+  border-color: var(--pill-err-bd);
+  color: var(--error);
+}
+
+.pill-count {
+  opacity: 0.5;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* =============================
+   BOTÃO SORTEAR
+   ============================= */
+.btn-sortear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(180deg, #4d9fd4 0%, var(--accent-dark) 100%);
+  border: none;
+  border-radius: 5px;
+  color: #fff;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  box-shadow: 0 2px 16px rgba(42, 104, 153, 0.35);
+}
+
+.btn-sortear:hover:not(:disabled) { opacity: 0.9; }
+.btn-sortear:active:not(:disabled) { transform: scale(0.98); }
+.btn-sortear:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.dice-icon {
+  display: flex;
+  align-items: center;
+}
+
+/* =============================
+   SPINNER
+   ============================= */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: none;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* =============================
+   MENSAGEM DE STATUS
+   ============================= */
+.status-msg {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  min-height: 18px;
+  transition: color 0.2s;
+}
+
+.status-msg.error { color: var(--error); }
+
+/* =============================
+   CARD DE RESULTADO
+   ============================= */
+.result-card {
+  display: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  animation: slideUp 0.35s ease;
+}
+
+.result-card.show { display: block; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  padding: 9px 14px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.dot-live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  display: inline-block;
+  animation: pulse 1.5s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.25; }
+}
+
+.result-body {
+  display: flex;
+}
+
+/* capa do jogo */
+.cover-wrap {
+  flex-shrink: 0;
+  width: 184px;
+}
+
+.game-cover {
+  width: 184px;
+  height: 86px;
+  object-fit: cover;
+  display: block;
+}
+
+.cover-placeholder {
+  width: 184px;
+  height: 86px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: var(--text-muted);
+}
+
+/* informações do jogo */
+.game-info {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.game-owner {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.game-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-bright);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.game-playtime {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.btn-steam-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--accent);
+  text-decoration: none;
+  margin-top: 2px;
+  transition: opacity 0.2s;
+}
+
+.btn-steam-link:hover { opacity: 0.75; }
+
+/* =============================
+   BOTÃO SORTEAR OUTRO
+   ============================= */
+.btn-novo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 9px;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-novo:hover {
+  background: rgba(102,192,244,0.06);
+  color: var(--accent);
+}
+
+/* =============================
+   RESPONSIVO
+   ============================= */
+@media (max-width: 540px) {
+  .inputs-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .result-body {
+    flex-direction: column;
+  }
+
+  .cover-wrap,
+  .game-cover,
+  .cover-placeholder {
+    width: 100%;
+    height: 120px;
+  }
+
+  .game-name {
+    font-size: 18px;
+    white-space: normal;
+  }
+
+  .header-text h1 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .inputs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+img{
+    width: 50px;
+    height: auto;
+}

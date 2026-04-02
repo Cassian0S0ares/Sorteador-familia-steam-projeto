@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorteador Steam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-bg"></div>
+
+  <main class="container">
+
+    <header class="header">
+      <img class="header-logo" src="download.png"/>  
+      <div class="header-text">
+        <h1>Sorteador de jogos</h1>
+        <p class="header-sub">biblioteca individual + família compartilhada</p>
+      </div>
+    </header>
+
+    <section class="card accounts-card">
+      <div class="card-label">Perfis Steam</div>
+      <div class="inputs-grid">
+        <div class="input-wrapper required">
+          <label for="acc1">Conta 1</label>
+          <input class="steam-input" id="acc1" type="text" placeholder="steamcommunity.com/id/..." autocomplete="off" />
+        </div>
+        <div class="input-wrapper">
+          <label for="acc2">Conta 2</label>
+          <input class="steam-input" id="acc2" type="text" placeholder="opcional" autocomplete="off" />
+        </div>
+        <div class="input-wrapper">
+          <label for="acc3">Conta 3</label>
+          <input class="steam-input" id="acc3" type="text" placeholder="opcional" autocomplete="off" />
+        </div>
+        <div class="input-wrapper">
+          <label for="acc4">Conta 4</label>
+          <input class="steam-input" id="acc4" type="text" placeholder="opcional" autocomplete="off" />
+        </div>
+        <div class="input-wrapper">
+          <label for="acc5">Conta 5</label>
+          <input class="steam-input" id="acc5" type="text" placeholder="opcional" autocomplete="off" />
+        </div>
+        <div class="input-wrapper">
+          <label for="acc6">Conta 6</label>
+          <input class="steam-input" id="acc6" type="text" placeholder="opcional" autocomplete="off" />
+        </div>
+      </div>
+      <p class="help-text">
+        Cole a URL do perfil (ex: <code>steamcommunity.com/id/seunome</code>), o link completo ou o SteamID64 (17 dígitos).<br/>
+        O perfil precisa ser <strong>público</strong> para carregar a biblioteca de jogos.
+      </p>
+    </section>
+
+    <div class="pills-row" id="pills"></div>
+
+    <button class="btn-sortear" id="btnSortear">
+      <span class="dice-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="3"/>
+          <circle cx="8" cy="8" r="1.2" fill="currentColor" stroke="none"/>
+          <circle cx="16" cy="8" r="1.2" fill="currentColor" stroke="none"/>
+          <circle cx="8" cy="16" r="1.2" fill="currentColor" stroke="none"/>
+          <circle cx="16" cy="16" r="1.2" fill="currentColor" stroke="none"/>
+          <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      
+      <span id="btnText">Sortear Jogo</span>
+      <div class="spinner" id="spinner"></div>
+    </button>
+
+    <p class="status-msg" id="status"></p>
+
+    <section class="result-card" id="resultCard">
+      <div class="result-header">
+        <span class="dot-live"></span>
+        jogo sorteado
+      </div>
+      <div class="result-body">
+        <div class="cover-wrap" id="coverWrap"></div>
+        <div class="game-info">
+          <span class="game-owner" id="gameOwner"></span>
+          <h2 class="game-name" id="gameName"></h2>
+          <span class="game-playtime" id="gamePlaytime"></span>
+          <a class="btn-steam-link" id="gameLink" target="_blank" rel="noopener">
+            Ver na Steam
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M2 10L10 2M10 2H5M10 2v5"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <button class="btn-novo" id="btnNovo">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+        Sortear outro jogo
+      </button>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
